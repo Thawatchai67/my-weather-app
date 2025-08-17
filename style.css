@@ -1,0 +1,88 @@
+/* style.css */
+
+/* Font */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Background สำหรับสภาพอากาศต่างๆ */
+.bg-clear {
+    background: linear-gradient(to bottom, #fefcea, #f1da36);
+}
+
+.bg-clouds {
+    background: linear-gradient(to bottom, #d7dde5, #a1b2c3);
+}
+
+.bg-rain {
+    background: linear-gradient(to bottom, #4a90e2, #357ABD);
+}
+
+.bg-thunderstorm {
+    background: linear-gradient(to bottom, #3a3a3a, #1a1a1a);
+}
+
+.bg-snow {
+    background: linear-gradient(to bottom, #e0f7fa, #b2ebf2);
+}
+
+.bg-mist {
+    background: linear-gradient(to bottom, #cfd8dc, #90a4ae);
+}
+
+.bg-day {
+    background: linear-gradient(to bottom, #87ceeb, #00bfff);
+}
+
+.bg-night {
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+}
+
+/* Animation สำหรับ icon */
+@keyframes fade-in {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.5s ease-in-out forwards;
+}
+
+/* ตัวอย่างการ animate ก้อนเมฆ */
+.cloud-icon-animated {
+    animation: float-cloud 3s ease-in-out infinite alternate;
+}
+
+@keyframes float-cloud {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}
+
+/* Forecast items */
+.forecast-item {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 1rem;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.forecast-item:hover {
+    transform: translateY(-5px);
+}
+
+/* Input focus */
+#city-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5); /* Tailwind blue-500 ring */
+}
+
+/* Error message */
+#error-message {
+    font-weight: 600;
+}
+
+/* Loading spinner */
+#loading-spinner .animate-spin {
+    border-top-color: #3b82f6; /* Tailwind blue-500 */
+}

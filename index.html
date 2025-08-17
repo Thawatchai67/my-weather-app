@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-b from-blue-200 via-blue-300 to-blue-400 min-h-screen flex items-center justify-center font-inter transition-colors duration-1000">
+
+    <div class="w-full max-w-md p-6 bg-white/20 backdrop-blur-md rounded-3xl shadow-xl transform hover:scale-105 transition-transform duration-500">
+        <!-- Search Box -->
+        <form id="search-form" class="flex mb-5">
+            <input id="city-input" type="text" placeholder="ค้นหาเมือง..." 
+                   class="flex-1 p-3 rounded-l-2xl border-2 border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white/60 text-gray-800 placeholder-gray-600 transition-all duration-300">
+                <i class="fas fa-magnifying-glass"></i>
+            </button>
+        </form>
+
+        <!-- Weather Info -->
+        <div id="weather-info-container" class="text-center text-white space-y-3">
+            <h2 id="city-name" class="text-3xl font-bold mb-1 transition-all duration-500">กรุงเทพมหานคร</h2>
+            <div id="weather-icon" class="text-7xl my-3">
+                <i class="fas fa-cloud-sun"></i>
+            </div>
+            <div id="temperature" class="text-5xl font-extrabold transition-all duration-500">30°C</div>
+            <div id="description" class="text-xl font-semibold capitalize transition-all duration-500">ท้องฟ้าแจ่มใส</div>
+
+            <div class="grid grid-cols-2 gap-3 mt-4 p-3 bg-white/30 rounded-xl">
+                <div>
+                    <div class="flex items-center justify-center text-sm"><i class="fas fa-tint mr-2"></i> ความชื้น</div>
+                    <div id="humidity" class="text-xl font-bold">75%</div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-center text-sm"><i class="fas fa-wind mr-2"></i> ลม</div>
+                    <div id="wind-speed" class="text-xl font-bold">10 km/h</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="hidden mt-4 p-3 bg-red-100 text-red-600 rounded-xl text-center shadow-md transition-all duration-300">
+            <!-- ข้อความแสดงข้อผิดพลาด -->
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loading-spinner" class="hidden flex justify-center mt-5">
+            <div class="w-8 h-8 border-4 border-blue-300 border-t-blue-500 rounded-full animate-spin"></div>
+        </div>
+    </div>
+
+    <!-- Forecast -->
+    <div id="forecast-container" class="mt-8 p-5 bg-white/20 backdrop-blur-md rounded-3xl shadow-xl w-full max-w-md mx-auto hidden transition-opacity duration-500">
+        <h3 class="text-xl font-bold text-white mb-3">พยากรณ์ 5 วัน</h3>
+        <div id="forecast-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- รายการ forecast -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
